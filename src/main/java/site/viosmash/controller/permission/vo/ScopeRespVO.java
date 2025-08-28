@@ -1,0 +1,9 @@
+package site.viosmash.controller.permission.vo;
+
+import lombok.Data;
+
+@Data
+public class ScopeRespVO {
+    private Long id;
+    private String name;
+}
