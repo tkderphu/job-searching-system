@@ -13,13 +13,13 @@ import site.viosmash.controller.auth.vo.AuthRespVO;
 import site.viosmash.pojo.CommonResult;
 import site.viosmash.service.auth.AuthService;
 
-@RequiredArgsConstructor
 @RestController
 @RequestMapping(ApiPath.AUTH)
 @Tag(name = "Authentication", description = "endpoint for managing authentication")
+@RequiredArgsConstructor
 public class AuthController {
 
-    private final AuthService authService;
+    private  AuthService authService;
 
     @PostMapping("/login")
     @Operation(summary = "login system")

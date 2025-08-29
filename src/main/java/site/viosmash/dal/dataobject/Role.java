@@ -18,4 +18,6 @@ public class Role {
 
     @Enumerated(EnumType.STRING)
     private RoleTypeEnum roleType;
+
+    private Boolean defaultRole = false;
 }

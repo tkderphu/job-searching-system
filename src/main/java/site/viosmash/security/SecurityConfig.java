@@ -13,6 +13,8 @@ import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
 import org.springframework.security.config.http.SessionCreationPolicy;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 import org.springframework.util.CollectionUtils;
@@ -38,6 +40,11 @@ public class SecurityConfig  {
 
     private final ApplicationContext context;
 
+    @Bean
+    public PasswordEncoder encoder() {
+        return new BCryptPasswordEncoder();
+    }
+
     @Bean("ss")
     public SecurityService securityService() {
         return new SecurityService();
@@ -57,21 +64,21 @@ public class SecurityConfig  {
                     request.anyRequest().permitAll();
                 });
 
-        Map<HttpMethod, Set<String>> mapUrls = getAllUrls();
-        httpSecurity.authorizeHttpRequests(request -> {
-            request
+//        Map<HttpMethod, Set<String>> mapUrls = getAllUrls();
+//        httpSecurity.authorizeHttpRequests(request -> {
+//            request
 //                    .requestMatchers(GET, ArrayUtils.toArray(String.class, mapUrls.get(GET))).permitAll()
 //                    .requestMatchers(POST, ArrayUtils.toArray(String.class, mapUrls.get(POST))).permitAll()
 //                    .requestMatchers(PUT, ArrayUtils.toArray(String.class, mapUrls.get(PUT))).permitAll()
 //                    .requestMatchers(PATCH, ArrayUtils.toArray(String.class, mapUrls.get(PATCH))).permitAll()
 //                    .requestMatchers(DELETE, ArrayUtils.toArray(String.class, mapUrls.get(DELETE))).permitAll()
 //                    .requestMatchers(HEAD, ArrayUtils.toArray(String.class, mapUrls.get(HEAD))).permitAll()
-                    .requestMatchers("/swagger-ui/**")
-                    .permitAll()
-                    .requestMatchers("/v3/api-docs*/**")
-                    .permitAll()
-                    .anyRequest().authenticated();
-         });
+//                    .requestMatchers("/swagger-ui/**")
+//                    .permitAll()
+//                    .requestMatchers("/v3/api-docs*/**")
+//                    .permitAll()
+//                    .anyRequest().authenticated();
+//         });
         return httpSecurity.build();
 
     }

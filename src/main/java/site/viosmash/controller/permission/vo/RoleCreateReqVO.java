@@ -15,4 +15,7 @@ public class RoleCreateReqVO {
 
     @Schema(description = "role type", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
     private RoleTypeEnum roleType = RoleTypeEnum.MEMBER;
+
+    @Schema(description = "default role auto assign when new user is created",requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+    private Boolean defaultRole = false;
 }

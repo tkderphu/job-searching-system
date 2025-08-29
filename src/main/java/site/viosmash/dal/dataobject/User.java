@@ -27,4 +27,10 @@ public class User {
     @Column(unique = true)
     private String email;
 
+
+    @Transient
+    public String getCsvFormat() {
+        return String.format("%d,%s,%s,%s,%s,%s\n", id, username, password, firstName, lastName, email);
+    }
+
 }

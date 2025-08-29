@@ -9,4 +9,8 @@ public interface ApiPath {
     String RESOURCE = BASE + "/resources";
     String SCOPE = BASE + "/scopes";
     String RESOURCE_BASED_ROLE = BASE + "/resourceBasedRoles";
+    String JOB = BASE + "/jobs";
+    String APPLICATION = BASE + "/applications";
+    String COMPANY = BASE + "/companies";
+    String RECRUITER = BASE + "/recruiters";
 }

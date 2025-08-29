@@ -35,7 +35,7 @@ public class RoleController {
         return CommonResult.success(resp);
     }
 
-    @PostMapping
+    @GetMapping("/page")
     @Operation(summary = "get page role")
     public CommonResult<PageResult<RoleRespVO>> getPageRole(
             @RequestParam(value = "page", defaultValue = "1") int page,

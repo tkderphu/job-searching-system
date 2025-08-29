@@ -8,6 +8,7 @@ import java.time.LocalDateTime;
 
 @Data
 @Table(name = "userSessions")
+@Entity
 @Accessors(chain = true)
 public class UserSession {
 

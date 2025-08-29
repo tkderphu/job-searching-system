@@ -5,6 +5,7 @@ import lombok.Data;
 
 @Table(name = "scopes")
 @Data
+@Entity
 public class Scope {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
