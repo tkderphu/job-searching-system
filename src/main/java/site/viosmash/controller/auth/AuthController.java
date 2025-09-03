@@ -19,7 +19,7 @@ import site.viosmash.service.auth.AuthService;
 @RequiredArgsConstructor
 public class AuthController {
 
-    private  AuthService authService;
+    private final  AuthService authService;
 
     @PostMapping("/login")
     @Operation(summary = "login system")

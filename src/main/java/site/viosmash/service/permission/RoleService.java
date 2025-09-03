@@ -7,6 +7,6 @@ import site.viosmash.pojo.PageResult;
 
 public interface RoleService {
     Role createRole(RoleCreateReqVO req);
-    PageResult<Role> getPageRole(int limit, int page, RoleTypeEnum roleType);
+    PageResult<Role> getPageRole(int page,int limit, RoleTypeEnum roleType);
     void deleteRole(Long roleId);
 }

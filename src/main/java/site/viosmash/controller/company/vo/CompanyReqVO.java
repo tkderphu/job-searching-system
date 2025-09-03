@@ -2,9 +2,13 @@ package site.viosmash.controller.company.vo;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.Size;
 import lombok.Data;
+import org.aspectj.apache.bcel.classfile.Module;
 import org.hibernate.validator.constraints.Length;
 import site.viosmash.constants.RegexPattern;
+
+import java.util.List;
 
 @Data
 @Schema(name = "Info about company - CompanyReqVO")
@@ -33,4 +37,8 @@ public class CompanyReqVO {
     @Length(min = 50, message = "description at least 50 character")
     @Schema(description = "company description", requiredMode = Schema.RequiredMode.REQUIRED)
     private String description;
+
+    @Size(min = 1, message = "company have at least one field")
+    @Schema(description = "fields of company", requiredMode = Schema.RequiredMode.REQUIRED)
+    private List<Long> fieldIds;
 }

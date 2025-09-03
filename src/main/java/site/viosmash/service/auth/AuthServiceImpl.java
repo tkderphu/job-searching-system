@@ -156,7 +156,7 @@ public class AuthServiceImpl implements AuthService{
          * using blacklist to restrict access token(not implemented yet)
          */
         String refreshToken = (String)jwtService.extractClaim(JwtClaims.REFRESH_TOKEN, accessToken);
-        String refreshTokenId = (String)jwtService.extractClaim(JwtClaims.ID_TOKEN, refreshToken);
-        userSessionRepository.updateRevokedByRefreshTokenId(refreshTokenId, true);
+        Long userId = null;
+//        userSessionRepository.updateRevokedByRefreshTokenId(refreshTokenId, true);
     }
 }

@@ -3,7 +3,7 @@ package site.viosmash.service.permission;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
-import org.springframework.security.core.parameters.P;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import site.viosmash.constants.RoleTypeEnum;
 import site.viosmash.controller.permission.vo.RoleCreateReqVO;
@@ -25,12 +25,13 @@ public class RoleServiceImpl implements RoleService{
     }
 
     @Override
-    public PageResult<Role> getPageRole(int limit, int page, RoleTypeEnum roleType) {
+    public PageResult<Role> getPageRole(int page,int limit, RoleTypeEnum roleType) {
+        Pageable pageable = PageRequest.of(page - 1, limit);
         Page<Role> rolePage;
         if(roleType != null) {
-            rolePage = roleRepository.findAllByRoleType(roleType, PageRequest.of(page - 1, limit));
+            rolePage = roleRepository.findAllByRoleType(roleType, pageable);
         } else {
-            rolePage = roleRepository.findAll(PageRequest.of(page - 1, limit));
+            rolePage = roleRepository.findAll(pageable);
         }
 
         return new PageResult<>(page, limit, rolePage.getTotalPages(), rolePage.getContent());

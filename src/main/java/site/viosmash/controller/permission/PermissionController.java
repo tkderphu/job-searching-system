@@ -5,7 +5,6 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.BeanUtils;
-import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import site.viosmash.constants.ApiPath;
 import site.viosmash.controller.permission.vo.PermissionCreateReqVO;
@@ -16,17 +15,17 @@ import site.viosmash.pojo.PageResult;
 import site.viosmash.service.permission.PermissionService;
 import site.viosmash.utils.CollUtils;
 
+@RestController
 @RequiredArgsConstructor
 @RequestMapping(ApiPath.PERMISSION)
 @Tag(name = "Permission", description = "endpoint for managing user permission")
 public class PermissionController {
 
-
     private final PermissionService permissionService;
 
     @PostMapping
     @Operation(summary = "Create permission for user")
-    @PreAuthorize("@ss.isSuperAdmin()")
+//    @PreAuthorize("@ss.isSuperAdmin()")
     public CommonResult<PermissionRespVO> createPermission(
             @io.swagger.v3.oas.annotations.parameters.RequestBody(
                     required = true,
@@ -42,7 +41,7 @@ public class PermissionController {
     }
 
     @DeleteMapping("/{id}")
-    @PreAuthorize("@ss.isSuperAdmin()")
+//    @PreAuthorize("@ss.isSuperAdmin()")
     @Operation(summary = "delete permission")
     public CommonResult<Void> deletePermission(@PathVariable("id") Long id) {
         permissionService.delete(id);
@@ -52,7 +51,7 @@ public class PermissionController {
 
     @GetMapping("/page")
     @Operation(summary = "get page permission")
-    @PreAuthorize("@ss.hasResource('permission', 'get-page-permission')")
+//    @PreAuthorize("@ss.hasResource('permission', 'get-page-permission')")
     public CommonResult<PageResult<PermissionRespVO>> getPagePermission(
             @RequestParam(value = "page", defaultValue = "1") int page,
             @RequestParam(value = "limit", defaultValue = "10") int limit

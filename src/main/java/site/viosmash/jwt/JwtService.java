@@ -38,7 +38,7 @@ public class JwtService {
     public Object extractClaim(String claim, String token) {
         Claims claims = Jwts.parserBuilder().setSigningKey(getSigningKey())
                 .build()
-                .parseClaimsJwt(token)
+                .parseClaimsJws(token)
                 .getBody();
         return claims.get(claim);
     }

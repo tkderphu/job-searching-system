@@ -1,5 +1,8 @@
 package site.viosmash.pojo;
 
+import lombok.Data;
+
+@Data
 public class CommonResult <T>{
     private T data;
     private String message;

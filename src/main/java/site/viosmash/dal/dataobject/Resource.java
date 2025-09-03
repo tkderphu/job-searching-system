@@ -16,6 +16,6 @@ public class Resource {
     @Column(unique = true)
     private String name;
 
-    @Column(unique = true)
-    private String endpoint;
+
+    private String description;
 }

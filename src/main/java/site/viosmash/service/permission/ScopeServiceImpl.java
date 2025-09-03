@@ -18,6 +18,7 @@ public class ScopeServiceImpl implements ScopeService{
     public Scope createScope(ScopeReqVO req) {
         Scope scope = new Scope();
         scope.setName(req.getName());
+        scope.setDescription(req.getDescription());
         this.scopeRepository.save(scope);
         return scope;
     }

@@ -6,4 +6,6 @@ import lombok.Data;
 public class ScopeRespVO {
     private Long id;
     private String name;
+    private String description;
+
 }

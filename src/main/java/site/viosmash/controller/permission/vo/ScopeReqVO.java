@@ -10,4 +10,6 @@ public class ScopeReqVO {
     @Schema(description = "scope name", requiredMode = Schema.RequiredMode.REQUIRED)
     @NotEmpty(message = "name of scope can't be null")
     private String name;
+
+    private String description;
 }

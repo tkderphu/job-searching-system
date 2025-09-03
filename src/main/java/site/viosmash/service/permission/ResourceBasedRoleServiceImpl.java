@@ -47,8 +47,18 @@ public class ResourceBasedRoleServiceImpl implements ResourceBasedRoleService{
     }
 
     @Override
-    public PageResult<ResourceBasedRole> getPageResourceBasedRole(int page, int limit) {
-        Page<ResourceBasedRole> rolePage = this.resourceBasedRoleRepository.findAll(PageRequest.of(page - 1, limit));
+    public PageResult<ResourceBasedRole> getPageResourceBasedRole(String type, Long typeId, int page, int limit) {
+        PageRequest pageable = PageRequest.of(page - 1, limit);
+        Page<ResourceBasedRole> rolePage;
+        if(type == null || type.isEmpty()) {
+            rolePage =  this.resourceBasedRoleRepository.findAll(pageable);
+        } else {
+            if(type.equals("role")) {
+                rolePage =  this.resourceBasedRoleRepository.findAllByRoleId(typeId,pageable);
+            } else {
+                rolePage =  this.resourceBasedRoleRepository.findAllByResourceId(typeId,pageable);
+            }
+        }
         return new PageResult<>(page, limit, rolePage.getTotalPages(), rolePage.getContent());
     }
 }

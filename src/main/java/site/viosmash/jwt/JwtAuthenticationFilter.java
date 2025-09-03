@@ -32,7 +32,10 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                                     HttpServletResponse response,
                                     FilterChain filterChain) throws ServletException, IOException {
         String token = SecurityUtils.obtainToken(request);
-        if(token == null) filterChain.doFilter(request, response);
+        if(token == null)  {
+            filterChain.doFilter(request, response);
+            return;
+        }
         Long tokenExpiredAt = (Long) jwtService.extractClaim(JwtClaims.EXPIRED, token);
 
         if(System.currentTimeMillis() <= tokenExpiredAt) {

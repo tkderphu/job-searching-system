@@ -1,5 +1,6 @@
 package site.viosmash.controller.company;
 
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.BeanUtils;
@@ -16,6 +17,7 @@ import site.viosmash.service.company.RecruiterService;
 @RestController
 @RequiredArgsConstructor
 @RequestMapping(ApiPath.RECRUITER)
+@Tag(name = "Recruiter", description = "endpoint for managing recruiter")
 public class RecruiterController {
     private final RecruiterService recruiterService;
 
@@ -32,7 +34,7 @@ public class RecruiterController {
     }
 
 
-    @PostMapping
+    @GetMapping("/page")
     @PreAuthorize("@ss.hasResource('recruiter')")
     public CommonResult<PageResult> getPageRecruiter(
             @RequestParam(value = "page", defaultValue = "1") int page,

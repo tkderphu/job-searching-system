@@ -25,8 +25,8 @@ public class CompanyController {
 
     @PostMapping
     @Operation(description = "create company")
-    @PreAuthorize("@ss.hasPermission('company', 'create')")
-    public CommonResult<CompanyRespVO> createCompany(
+    @PreAuthorize("@ss.hasPermission('company', 'save')")
+    public CommonResult<CompanyRespVO> saveCompany(
             @Valid @RequestBody CompanyReqVO req) {
         Company company = companyService.createCompany(req);
         CompanyRespVO resp = new CompanyRespVO();
@@ -44,5 +44,11 @@ public class CompanyController {
         return null;
     }
 
+    @DeleteMapping("/{id}")
+    @Operation(description = "delete company")
+    @PreAuthorize("@ss.hasPermission('company','delete')")
+    public CommonResult<Boolean> deleteCompany(@PathVariable("id") Long companyId) {
+        return null;
+    }
 
 }

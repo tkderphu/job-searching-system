@@ -11,6 +11,8 @@ public class ResourceCreateReqVO {
     @NotEmpty(message = "name can't be empty")
     private String name;
 
-    @Schema(description = "endpoint of resource", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
-    private String endpoint;
+
+
+    @Schema(description = "a description about resource")
+    private String description;
 }

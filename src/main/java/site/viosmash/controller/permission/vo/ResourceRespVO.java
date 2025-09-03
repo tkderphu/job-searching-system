@@ -6,5 +6,5 @@ import lombok.Data;
 public class ResourceRespVO {
     private Long id;
     private String name;
-    private String endpoint;
+    private String description;
 }

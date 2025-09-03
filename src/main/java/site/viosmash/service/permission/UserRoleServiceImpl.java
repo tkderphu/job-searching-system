@@ -3,6 +3,7 @@ package site.viosmash.service.permission;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import site.viosmash.controller.permission.vo.UserRoleReqVO;
 import site.viosmash.dal.dataobject.Role;
@@ -47,22 +48,26 @@ public class UserRoleServiceImpl implements UserRoleService{
 
     @Override
     public void deleteUserRole(Long userRoleId) {
-
+        this.userRoleRepository.deleteById(userRoleId);
     }
 
     @Override
-    public PageResult<UserRole> getPageUserRole(int page, int limit) {
-        Page<UserRole> userRolePage = this.userRoleRepository.findAll(PageRequest.of(page - 1, limit));
+    public PageResult<UserRole> getPageUserRole(int page, int limit, String type, Long typeId) {
+        Pageable pageable = PageRequest.of(
+                page - 1,
+                limit
+        );
+        Page<UserRole> userRolePage;
+        if(type == null || type.isEmpty()) {
+            userRolePage = this.userRoleRepository.findAll(pageable);
+        } else {
+            if(type.equals("user")) {
+                userRolePage = this.userRoleRepository.findAllByUserId(typeId, pageable);
+            } else {
+                userRolePage = this.userRoleRepository.findAllByRoleId(typeId, pageable);
+            }
+        }
         return new PageResult<>(page, limit, userRolePage.getTotalPages(), userRolePage.getContent());
-    }
 
-    @Override
-    public PageResult<UserRole> getPageUserRoleByUser(int page, int limit, Long userId) {
-        return null;
-    }
-
-    @Override
-    public PageResult<UserRole> getPageUserRoleByRole(int page, int limit, Long roleId) {
-        return null;
     }
 }

@@ -7,5 +7,5 @@ import site.viosmash.pojo.PageResult;
 public interface ResourceBasedRoleService {
     ResourceBasedRole createResourceBasedRole(ResourceBasedRoleCreateReqVO req);
     void delete(Long resourceBasedRoleId);
-    PageResult<ResourceBasedRole> getPageResourceBasedRole(int page, int limit);
+    PageResult<ResourceBasedRole> getPageResourceBasedRole(String type, Long typeId, int page, int limit);
 }
