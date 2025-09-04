@@ -1,16 +1,25 @@
 package site.viosmash.controller.company;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 import site.viosmash.constants.ApiPath;
 import site.viosmash.controller.company.vo.ApplicationCreateReqVO;
 import site.viosmash.controller.company.vo.ApplicationRespVO;
 import site.viosmash.dal.dataobject.Application;
+import site.viosmash.exception.ServiceException;
 import site.viosmash.pojo.CommonResult;
 import site.viosmash.pojo.PageResult;
+import site.viosmash.service.company.ApplicationService;
+import site.viosmash.third.google.GoogleDriveService;
 
 /**
  * @author Nguyen Quang Phu
@@ -19,15 +28,37 @@ import site.viosmash.pojo.PageResult;
 @RestController
 @RequiredArgsConstructor
 @RequestMapping(ApiPath.APPLICATION)
+@Tag(name = "Application(cv)", description = "endpoint for managing cv from seekers")
 public class ApplicationController {
 
+    private final GoogleDriveService googleDriveService;
+    private final ApplicationService applicationService;
 
     @Operation(summary = "apply job")
-    @PostMapping(consumes = {"multipart/form-data"})
+    @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public CommonResult<Long> apply(
-            @RequestPart("cv")MultipartFile cvFile,
-            @RequestPart("req")ApplicationCreateReqVO req) {
-        req.setUserId(1l);
+            @Parameter(description = "CV file", required = true, content = @Content(mediaType = MediaType.APPLICATION_OCTET_STREAM_VALUE, schema = @Schema(type = "string", format = "binary")))
+            @RequestPart(value = "cv", required = false)MultipartFile cvFile,
+
+            @Parameter(description = "Application data",
+                    required = true,
+                    schema = @Schema(implementation = ApplicationCreateReqVO.class))
+            @RequestPart("req") String jsonAsBody) {
+        ApplicationCreateReqVO req = new ObjectMapper().convertValue(jsonAsBody, ApplicationCreateReqVO.class);
+        int count = 0;
+        if(cvFile == null) count ++;
+        else {
+            String url = "";//upload
+            req.setCvUrl(url);
+        }
+
+        if(req.getCvUrl() == null || req.getCvUrl().isEmpty()) {
+            count ++;
+        }
+        if(count == 2) throw new ServiceException("file or url cv must be passed", 500);
+
+        applicationService.apply(1l, req);
+
         return null;
     }
 

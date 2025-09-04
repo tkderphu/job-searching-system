@@ -6,6 +6,7 @@ import com.google.api.services.drive.DriveScopes;
 
 import java.io.FileInputStream;
 import java.io.IOException;
+import java.io.InputStream;
 import java.util.Collections;
 /**
  * @author Nguyen Quang Phu
@@ -14,11 +15,14 @@ import java.util.Collections;
 
 public class GoogleDriveConfig {
 
-    private static final String SERVICE_ACCOUNT_KEY_PATH = "src/main/resources/secret/service-account.json";
 
     public static Drive getDriveService() throws IOException {
+        InputStream inputStream = GoogleDriveConfig.class
+                .getClassLoader()
+                .getResourceAsStream("secret/service-account.json");
+
         GoogleCredential credential = GoogleCredential
-                .fromStream(new FileInputStream(SERVICE_ACCOUNT_KEY_PATH))
+                .fromStream(inputStream)
                 .createScoped(Collections.singleton(DriveScopes.DRIVE));
 
         return new Drive.Builder(

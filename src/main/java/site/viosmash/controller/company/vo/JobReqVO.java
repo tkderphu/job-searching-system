@@ -17,6 +17,9 @@ public class JobReqVO {
 
     private Long id;
 
+    @NotNull
+    private Long companyId;
+
     @Schema(description = "title of job", requiredMode = Schema.RequiredMode.REQUIRED)
     @NotEmpty
     @Length(min = 5)

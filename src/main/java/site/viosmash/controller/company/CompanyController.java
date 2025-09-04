@@ -14,12 +14,15 @@ import site.viosmash.dal.dataobject.Company;
 import site.viosmash.pojo.CommonResult;
 import site.viosmash.pojo.PageResult;
 import site.viosmash.service.company.CompanyService;
+import site.viosmash.utils.CollUtils;
+import site.viosmash.utils.ObjectUtils;
 
 @RequiredArgsConstructor
 @RequestMapping(ApiPath.COMPANY)
 @RestController
 @Tag(name = "Company", description = "endpoint for managing company")
 public class CompanyController {
+
     private final CompanyService companyService;
 
 
@@ -41,7 +44,14 @@ public class CompanyController {
             @RequestParam(value = "page", defaultValue = "1") int page,
             @RequestParam(value = "limit", defaultValue = "10") int limit
     ) {
-        return null;
+        PageResult<Company> pageResult = companyService.getPage(name, page, limit);
+
+        return CommonResult.success(new PageResult<>(
+                page, limit, pageResult.getTotalPages(),
+                CollUtils.convertList(pageResult.getList(), r -> {
+                    return ObjectUtils.copy(r, CompanyRespVO.class);
+                })
+        ));
     }
 
     @DeleteMapping("/{id}")

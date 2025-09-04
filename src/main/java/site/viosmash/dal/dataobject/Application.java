@@ -14,14 +14,20 @@ public class Application{
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @ManyToOne
+    @JoinColumn(name = "job_id")
     private Job job;
 
+
+    @ManyToOne
+    @JoinColumn(name = "user_id")
     private User user;
 
     private String introduction;
 
     private String cvUrl;
 
+    @Enumerated(EnumType.STRING)
     public ApplicationStatus status;
 
     private LocalDateTime createdAt = LocalDateTime.now();
